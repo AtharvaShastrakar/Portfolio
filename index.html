@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atharva Shastrakar | Cybersecurity Analyst & Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Atharva Shastrakar, cybersecurity analyst and full stack developer. Security tooling, cryptography, full-stack web apps and AWS DevSecOps.">
+  <meta name="author" content="Atharva Dnyaneshwar Shastrakar">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atharva Shastrakar | Cybersecurity Analyst & Full Stack Developer">
+  <meta property="og:description" content="Security tooling, cryptography, full-stack web apps and AWS DevSecOps, with a live terminal and crypto lab in the browser.">
+  <meta name="theme-color" content="#050707">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23050707'/><path d='M6 26 16 5l10 21' fill='none' stroke='%2300FF9C' stroke-width='3'/><path d='M10 19h12' stroke='%23FF3355' stroke-width='3'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css?v=8">
+  <noscript><style>.gate{display:none}body.is-loading{overflow:auto}</style></noscript>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#experience">Skip to experience</a>
+
+  <!-- Loading screen: boot log, then the gate doors open -->
+  <div class="gate" id="gate" role="status" aria-label="Loading portfolio">
+    <div class="gate-door top" aria-hidden="true"></div>
+    <div class="gate-door bot" aria-hidden="true"></div>
+    <div class="gate-core">
+      <div class="gate-head"><span class="led"></span>Zero-trust gateway<span class="gate-host">atharva-sec / node-01</span></div>
+      <div class="gate-log" id="gate-log" aria-hidden="true"></div>
+      <div class="gate-bar" aria-hidden="true"><span id="gate-fill"></span></div>
+      <div class="gate-row"><span id="gate-step">Initializing secure session</span><b id="gate-pct">0%</b></div>
+      <div class="gate-stamp" id="gate-stamp" aria-hidden="true">Access granted</div>
+      <button type="button" class="gate-skip" id="gate-skip">Skip intro</button>
+    </div>
+  </div>
+
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <aside class="rail">
+    <a class="rail-logo" href="#top" aria-label="Atharva Shastrakar, back to top"><span>AS</span><b>Atharva<br>Shastrakar</b></a>
+    <nav class="rail-nav" aria-label="Sections">
+      <a href="#about">~/about</a>
+      <a href="#experience">~/experience</a>
+      <a href="#projects">~/projects</a>
+      <a href="#lab">~/security-lab</a>
+      <a href="#skills">~/skills</a>
+      <a href="#certs">~/certifications</a>
+      <a href="#contact">~/contact</a>
+    </nav>
+    <div class="rail-foot">
+      <p><span class="led"></span>Open to work</p>
+      <a class="btn btn-fill" href="assets/documents/Atharva_Dnyaneshwar_Shastrakar_Resume.pdf" download>Download resume</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Hero: name on the left, live terminal on the right -->
+    <section class="hero">
+      <div class="hero-l">
+        <p class="status"><span class="led"></span>System online, open to security and full-stack roles</p>
+        <h1 class="name" aria-label="Atharva Shastrakar">
+          <span class="glitch" data-text="Atharva" aria-hidden="true">Atharva</span>
+          <span class="glitch line2" data-text="Shastrakar" aria-hidden="true">Shastrakar</span>
+        </h1>
+        <p class="role"><span aria-hidden="true">&gt;</span> <span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede" id="lede"></p>
+        <div class="actions">
+          <a class="btn btn-fill" href="assets/documents/Atharva_Dnyaneshwar_Shastrakar_Resume.pdf" download>Download resume</a>
+          <a class="btn" href="#contact">Contact me</a>
+          <a class="btn" href="https://github.com/AtharvaShastrakar" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/atharva-shastrakar/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="win term" id="term">
+          <div class="win-bar"><span class="win-title">atharva@soc-node: ~/portfolio</span><span class="tag">SOC terminal</span></div>
+          <div class="term-out" id="term-out" aria-live="polite"></div>
+          <form class="term-in" id="term-form" autocomplete="off">
+            <label for="term-input">$</label>
+            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="type help and press Enter">
+          </form>
+          <div class="term-quick" id="term-quick"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats" id="stats"></div>
+
+    <!-- About -->
+    <section class="sec" id="about">
+      <header class="sec-head"><span class="path">~/about</span><h2>Security first, then ship</h2></header>
+      <div class="about">
+        <div class="panel id-card reveal">
+          <div class="id-top"><span class="id-mark">AS</span><div><b>Atharva Dnyaneshwar Shastrakar</b><span>Cybersecurity Analyst and Full Stack Developer</span></div></div>
+          <dl class="id-fields" id="id-fields"></dl>
+        </div>
+        <div class="about-r">
+          <div class="panel reveal">
+            <p>I completed my B.Tech in Computer Science and Engineering, specializing in Cyber Security and Digital Forensics, at VIT Bhopal University.</p>
+            <p>Security cannot be treated as an afterthought or bolted on at the end of a sprint. My engineering approach treats it as a foundational architecture principle, from threat modeling and cryptographic validation to automated CI/CD security pipelines on AWS.</p>
+            <blockquote>Dedicated to helping organizations detect threats proactively, eliminate software vulnerabilities, and deploy resilient web systems built to scale.</blockquote>
+          </div>
+          <div class="duo">
+            <div class="panel reveal">
+              <h3><span class="dot g"></span>Cybersecurity and forensics</h3>
+              <ul class="ticks">
+                <li><b>Penetration testing and audits.</b> Hands-on with Nmap, Wireshark, Metasploit and Burp Suite.</li>
+                <li><b>NIST framework and incident response.</b> Threat identification, vulnerability triage and forensic analysis.</li>
+                <li><b>Cryptographic protocols.</b> AES and DES, RSA and Diffie-Hellman, HMAC authentication.</li>
+              </ul>
+            </div>
+            <div class="panel reveal">
+              <h3><span class="dot r"></span>Full stack and AWS cloud</h3>
+              <ul class="ticks">
+                <li><b>Front end and back end.</b> React.js, Next.js, Django, Flask, RESTful APIs, Node.js.</li>
+                <li><b>AWS infrastructure.</b> EC2 provisioning, S3 bucket encryption, IAM policy design.</li>
+                <li><b>DevSecOps and CI/CD.</b> Docker containers and automated GitHub Actions pipelines.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience: pick a role on the left, read it on the right -->
+    <section class="sec" id="experience">
+      <header class="sec-head"><span class="path">~/experience</span><h2>Experience</h2><p>Select a role to read what I did there.</p></header>
+      <div class="xp reveal">
+        <div class="xp-list" id="xp-list" role="tablist" aria-label="Roles"></div>
+        <div class="xp-pane panel" id="xp-pane" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="sec" id="projects">
+      <header class="sec-head"><span class="path">~/projects</span><h2>Engineered projects</h2><p>An Active Directory attack and detection lab, endpoint security and security tooling, cryptographic systems, real-time cloud platforms and full-stack applications. Open one to see its architecture.</p></header>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="proj" id="proj"></div>
+    </section>
+
+    <!-- Security lab -->
+    <section class="sec" id="lab">
+      <header class="sec-head"><span class="path">~/security-lab</span><h2>Live security lab</h2><p>Real cryptography running in your browser through the Web Crypto API. Nothing you type leaves this page.</p></header>
+      <div class="win lab reveal">
+        <div class="win-bar tabs" role="tablist" aria-label="Lab tools">
+          <button type="button" role="tab" class="tab" data-pane="cipher" aria-selected="true">Cipher suite</button>
+          <button type="button" role="tab" class="tab" data-pane="password" aria-selected="false">Password analyzer</button>
+          <button type="button" role="tab" class="tab" data-pane="nist" aria-selected="false">NIST CSF map</button>
+        </div>
+
+        <div class="pane" id="pane-cipher">
+          <form class="cx" onsubmit="return false">
+            <label>Algorithm
+              <select id="cx-algo">
+                <option value="aes">AES-256-GCM (authenticated encryption)</option>
+                <option value="hmac">HMAC-SHA256 (message authentication)</option>
+                <option value="sha">SHA-256 (hash digest)</option>
+                <option value="caesar">Caesar substitution cipher</option>
+                <option value="rail">Rail Fence transposition cipher</option>
+                <option value="b64">Base64 encoding</option>
+              </select>
+            </label>
+            <label id="cx-mode-wrap">Operation
+              <select id="cx-mode"><option value="enc">Encrypt / encode</option><option value="dec">Decrypt / decode</option></select>
+            </label>
+            <label id="cx-key-wrap">Secret key or passphrase
+              <input type="text" id="cx-key" value="correct horse battery staple" autocomplete="off" spellcheck="false">
+            </label>
+            <label id="cx-n-wrap" hidden><span class="row"><span id="cx-n-label">Shift</span><output id="cx-n-out">3</output></span>
+              <input type="range" id="cx-n" min="1" max="25" step="1" value="3">
+            </label>
+            <label>Input
+              <textarea id="cx-in" rows="4" spellcheck="false">Security is architecture, not an afterthought.</textarea>
+            </label>
+            <div class="actions">
+              <button type="button" class="btn btn-fill" id="cx-run">Run cipher</button>
+              <button type="button" class="btn" id="cx-swap">Use output as input</button>
+            </div>
+          </form>
+          <div class="cx-res">
+            <div class="row"><h3>Output</h3><button type="button" class="btn btn-sm" id="cx-copy" data-label="Copy output">Copy output</button></div>
+            <pre class="cx-out" id="cx-out" aria-live="polite">Press "Run cipher" to see the result.</pre>
+            <dl class="readouts">
+              <div><dt>Algorithm</dt><dd id="ro-algo">–</dd></div>
+              <div><dt>Key</dt><dd id="ro-key">–</dd></div>
+              <div><dt>Time</dt><dd id="ro-time">–</dd></div>
+              <div><dt>Status</dt><dd id="ro-status">Idle</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-password" hidden>
+          <div class="pw-l">
+            <label>Password to test
+              <input type="text" id="pw" autocomplete="off" spellcheck="false" placeholder="Type a password">
+            </label>
+            <p class="pw-score"><strong id="pw-bits">0 bits</strong><span id="pw-level" class="pill lvl-mid">Enter a password</span></p>
+            <dl class="readouts three">
+              <div><dt>Crack time at 100 billion guesses/s</dt><dd id="pw-time">–</dd></div>
+              <div><dt>Character pool</dt><dd id="pw-pool">0 symbols</dd></div>
+              <div><dt>Length</dt><dd id="pw-len">0 characters</dd></div>
+            </dl>
+          </div>
+          <div class="pw-r">
+            <h3>NIST SP 800-63B checklist</h3>
+            <ul class="pw-checks" id="pw-checks"></ul>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-nist" hidden>
+          <div class="nist" id="nist-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="sec" id="skills">
+      <header class="sec-head"><span class="path">~/skills</span><h2>Technical arsenal</h2></header>
+      <div class="arsenal" id="arsenal"></div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="sec" id="certs">
+      <header class="sec-head"><span class="path">~/certifications</span><h2>Certifications</h2></header>
+      <div class="certs" id="cert-list"></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="sec" id="contact">
+      <header class="sec-head"><span class="path">~/contact</span><h2>Open a channel</h2><p>For cybersecurity analyst, SOC, penetration testing and full stack developer roles, or a project you want secured.</p></header>
+      <div class="contact">
+        <div class="lines reveal">
+          <div class="line"><span>Email</span><a href="mailto:atharva.d.s.shastrakar@gmail.com">atharva.d.s.shastrakar@gmail.com</a><button type="button" class="btn btn-sm" data-copy="atharva.d.s.shastrakar@gmail.com" data-label="Copy">Copy</button></div>
+          <div class="line"><span>Phone</span><a href="tel:+917499074139">+91-7499074139</a><button type="button" class="btn btn-sm" data-copy="+91-7499074139" data-label="Copy">Copy</button></div>
+          <div class="line"><span>LinkedIn</span><a href="https://www.linkedin.com/in/atharva-shastrakar/" target="_blank" rel="noopener">linkedin.com/in/atharva-shastrakar</a></div>
+          <div class="line"><span>GitHub</span><a href="https://github.com/AtharvaShastrakar" target="_blank" rel="noopener">github.com/AtharvaShastrakar</a></div>
+          <div class="line"><span>Location</span><b>Maharashtra, India</b></div>
+        </div>
+        <form class="panel form reveal" id="contact-form">
+          <h3>Send a message</h3>
+          <label>Your name or organization<input type="text" id="contact-name" required autocomplete="name"></label>
+          <label>Your email<input type="email" id="contact-email" required autocomplete="email" placeholder="name@company.com"></label>
+          <label>Subject
+            <select id="contact-topic">
+              <option>Cybersecurity Analyst Role / Hiring</option>
+              <option>Full Stack Developer Role / Hiring</option>
+              <option>Security Assessment or Penetration Test</option>
+              <option>Project Collaboration</option>
+              <option>CTF, Workshop or Speaking</option>
+              <option>General Inquiry</option>
+            </select>
+          </label>
+          <label>Message<textarea id="contact-message" rows="4" required></textarea></label>
+          <button type="submit" class="btn btn-fill">Send message</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="foot"><span>Atharva Dnyaneshwar Shastrakar, 2026</span><a href="#top">Back to top</a></footer>
+  </main>
+
+  <!-- Project detail drawer -->
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <button type="button" class="drawer-x" id="drawer-x" aria-label="Close project details">Close</button>
+    <div id="drawer-body"></div>
+  </dialog>
+
+  <script src="assets/js/data.js?v=8"></script>
+  <script src="assets/js/projects.js?v=8"></script>
+  <script src="assets/js/site.js?v=8"></script>
+</body>
+</html>

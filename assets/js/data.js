@@ -52,11 +52,12 @@ const portfolioData = {
       highlights: [
         "Assisting with cybersecurity and IT tasks, including vulnerability assessment and network monitoring.",
         "Leading the redesign of the company website: a responsive, mobile-first site with a video hero, dedicated pages for 14 industries served, site search and a language selector.",
+        "Building Adithya One, the company's in-house HR, attendance and leave platform, with geofenced clock-in, biometric attendance sync and role-based HR administration.",
         "Structuring the website's industry, product and service content so it can be updated from a single data source without a build step.",
         "Designing product collateral, including a refractory solutions brochure for the foundry segment.",
         "Supporting digital documentation and compliance processes, and contributing technical research and reporting to internal projects."
       ],
-      technologies: ["Vulnerability assessment", "Network monitoring", "Website redesign", "Responsive web design", "HTML, CSS, JavaScript", "Compliance documentation", "Technical reporting"],
+      technologies: ["Vulnerability assessment", "Network monitoring", "Website redesign", "Internal HR platform", "Responsive web design", "HTML, CSS, JavaScript", "Compliance documentation", "Technical reporting"],
       metrics: [
         { label: "Duration", val: "Nov 2026 – Apr 2027" },
         { label: "Location", val: "Head office, Nagpur" },
@@ -145,6 +146,9 @@ const portfolioData = {
     { id: "dnslookup", name: "DNS Lookup CLI", sym: "file", track: "Network & email security", badge: "Graded A to F",
       teaser: "DNS query CLI with root-to-authoritative tracing, WHOIS and a scored email security audit of MX, SPF, DKIM and DMARC that can gate CI.",
       tags: ["Python", "dnspython", "Typer", "Rich", "pytest"] },
+    { id: "adithyaone", name: "Adithya One", sym: "chart", track: "Company HR platform", badge: "Built for APRI",
+      teaser: "In-house HR, attendance and leave platform for AdithyaPower: geofenced clock-in, biometric punch sync, approvals, employee documents, helpdesk and HR reports.",
+      tags: ["React 19", "Node.js", "Express", "PostgreSQL", "JWT", "Caddy"] },
     { id: "fileintegrity", name: "File Integrity Checker", sym: "file", track: "Forensics & FIM", badge: "SHA-256 verified",
       teaser: "Log tamper detection CLI with recursive directory crawling, SHA-256 digests, and a protected POSIX 0600 baseline store.",
       tags: ["Python", "SHA-256", "FIM", "POSIX 0600"] },
@@ -198,12 +202,12 @@ const portfolioData = {
     {
       category: "Web & Frameworks", short: "Web & frameworks",
       skills: [
-        { name: "React.js", kind: "Framework", domain: "Front end", desc: "Component-based user interfaces.", appliedAt: "StoreRatings Platform" },
+        { name: "React.js", kind: "Framework", domain: "Front end", desc: "Component-based user interfaces.", appliedAt: "StoreRatings Platform, Adithya One" },
         { name: "Next.js", kind: "Framework", domain: "Full stack", desc: "App Router, edge middleware and server rendering.", appliedAt: "OrangeChat, VoteChain" },
         { name: "Django", kind: "Framework", domain: "Back end", desc: "Python web applications and APIs." },
         { name: "Flask", kind: "Framework", domain: "Back end", desc: "Lightweight Python services and APIs." },
         { name: "RESTful APIs", kind: "Method", domain: "Integration", desc: "Designing and integrating APIs between front ends and services.", appliedAt: "Chrysadalus, StoreRatings" },
-        { name: "PostgreSQL & MySQL", kind: "Database", domain: "Relational data", desc: "Schema design, Prisma ORM and Row Level Security.", appliedAt: "StoreRatings, OrangeChat" },
+        { name: "PostgreSQL & MySQL", kind: "Database", domain: "Relational data", desc: "Schema design, migrations, Prisma ORM and Row Level Security.", appliedAt: "StoreRatings, OrangeChat, Adithya One" },
         { name: "HTML5 / CSS3", kind: "Language", domain: "Front end", desc: "Semantic, responsive layouts." }
       ]
     },

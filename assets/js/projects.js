@@ -147,6 +147,45 @@ Resigns -> OFFBOARDING -last day-> GRACE (10 days) -not returned-> LOCKED
         'Weighted 0 to 100 score with an A to F grade, JSON output on every command, and 46 offline unit tests against an in-memory DNS zone.'
       ]
     },
+    adithyaone: {
+      title: 'Adithya One – In-House HR, Attendance & Leave Platform',
+      category: 'Full-Stack Enterprise Application (built for APRI)',
+      stack: ['React 19', 'Vite', 'React Router 7', 'Node.js 22', 'Express', 'PostgreSQL', 'JWT (httpOnly cookies)', 'bcrypt', 'Zod', 'Helmet', 'Multer', 'Nodemailer', 'Caddy', 'systemd', 'Render'],
+      githubUrl: '',
+      description: 'A company-wide HR platform built for AdithyaPower Refractories & Insulation that brings attendance, leave, documents and employee self-service in-house. Employees clock in from their phones at registered sites, biometric machines at the head office and plant feed punches automatically, and HR runs approvals, attendance sheets and reports from one admin console. The source is private because it holds company policies and staff records.',
+      architecture: `
++-------------------------------------------------------------------------+
+|                       ADITHYA ONE ARCHITECTURE                          |
++-------------------------------------------------------------------------+
+[ React 19 + Vite SPA ]
+  Employee: Home wall | Inbox | Me (time, leave, documents) | Team | Org chart
+  HR admin: Employees | Time & attendance | Leave | Reports | Content | Setup
+          |
+          v  JWT in httpOnly, SameSite cookie
+[ Caddy (auto HTTPS) ] --> [ Express API on Node.js ]
+                            - Helmet, Zod validation, rate limits
+                            - roles: Super Admin / HR Admin / Employee
+                            - account lockout, audit log of admin actions
+                                       |
+              +------------------------+-------------------------+
+              v                        v                         v
+  [ PostgreSQL ]              [ Geofenced clock-in ]     [ /api/device-sync ]
+  versioned SQL migrations    nearest registered site,          ^
+  employees, attendance,      distance vs site radius            | token per device,
+  leave, documents, audit                                        | every 5 minutes
+                                                     [ Office LAN sync agent ]
+                                                     reads biometric machines,
+                                                     idempotent re-send
+      `,
+      highlights: [
+        'Geofenced web clock-in: the server measures the distance to the nearest registered site (head office or plant) and checks it against that site\'s radius.',
+        'Biometric attendance sync: a small agent on the office network reads the punch machines every 5 minutes and pushes punches with a per-device token; re-sends are idempotent and unknown attendance numbers are attached later.',
+        'Daily attendance from first clock-in and last clock-out, leave requests with approvals and loss-of-pay handling, and HR-approved regularizations that sync never overwrites.',
+        'Employee self-service: documents, company policies, announcements wall with photos and videos, org chart, birthdays and an HR helpdesk.',
+        'Security: bcrypt passwords, httpOnly SameSite JWT cookies, login rate limiting with account lockout, Helmet, Zod-validated input and an audit trail of logins and admin actions.',
+        'Ships with 57 API tests, versioned SQL migrations, an Ubuntu deployment (Caddy, systemd, PostgreSQL, backup and restore scripts) and a Render blueprint for a demo showcase.'
+      ]
+    },
     fileintegrity: {
       title: 'File Integrity Checker – Cryptographic Log Tamper Detection',
       category: 'Security Tooling & Digital Forensics',

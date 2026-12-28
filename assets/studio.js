@@ -29,7 +29,7 @@ document.addEventListener('keydown',e=>{
 $('#shell').onsubmit=e=>{
  e.preventDefault();const input=$('#cmd'),v=input.value.trim().toLowerCase();input.value=''
  if(!v)return
- if(Object.hasOwn(map,v)){location.href=map[v]+'.html';return}
+ if(Object.hasOwn(map,v)){location.href=map[v]+'.html'+(v==='home'?'?v=2':'');return}
  if(v==='exit')return term.close()
  if(v==='clear'){log.textContent='';return}
  if(v==='resume'){const a=document.createElement('a');a.href='assets/documents/Atharva_Dnyaneshwar_Shastrakar_Resume.pdf';a.download='';a.click()}

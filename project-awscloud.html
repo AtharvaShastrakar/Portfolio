@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AWS DevSecOps Pipeline | Atharva Shastrakar</title>
+<meta name="description" content="AWS DevSecOps Pipeline · Atharva Shastrakar, cybersecurity analyst and full stack developer in Maharashtra, India."><meta name="theme-color" content="#080b0e"><link rel="stylesheet" href="assets/studio.css"><script defer src="assets/studio.js"></script></head>
+<body class=""><header><a class="brand" href="index.html" aria-label="Atharva Shastrakar home"><svg width="59" height="38" viewBox="0 0 60 38" fill="currentColor"><path d="M0 34 17 4h7l6 23h13l2-5H34l-4-5 6-13h23l-4 7H41l-2 5h11l4 5-6 13H24l-5-20L8 34Z"/></svg></a>
+<nav id="nav"><a  href="index.html">Home</a><a  href="about.html">About</a><a  href="experience.html">Experience</a><a aria-current="page" href="projects.html">Projects</a><a  href="skills.html">Skills</a><a  href="certifications.html">Certifications</a></nav>
+<a class="contact" href="contact.html">Contact <span>↗</span></a><button id="menu" aria-controls="nav" aria-expanded="false">Menu</button></header>
+<main><div class="intro"><small><a href="projects.html">← All projects</a></small><h1>AWS DevSecOps Pipeline<em>.</em></h1></div><p class="lead">Production-ready cloud architecture and DevSecOps deployment pipeline adhering to AWS Well-Architected Security Pillar and Zero Trust principles.</p><div class="tags"><span>AWS EC2</span><span>AWS S3</span><span>Docker</span><span>GitHub Actions</span><span>AWS IAM</span><span>Nginx TLS 1.3</span><span>VPC</span></div><article><h2>Implementation</h2><ul><li>Secure multi-AZ VPC architecture with strict ingress/egress firewall rules and security groups.</li><li>Automated GitHub Actions CI/CD pipeline with embedded static code analysis and dependency audits.</li><li>AWS S3 bucket security with SSE-KMS encryption, versioning, and strict IAM bucket policies.</li><li>Docker microservices containerization with non-root execution and healthcheck monitoring.</li></ul></article><article><h2>Architecture</h2><pre tabindex="0">
++-------------------------------------------------------------------------+
+|                    AWS SECURE DEVSECOPS INFRASTRUCTURE                  |
++-------------------------------------------------------------------------+
+[ Developer Git Push ] -&gt; [ GitHub Actions CI/CD Pipeline ]
+                                       |
+                     +-----------------+-----------------+
+                     v                                   v
+          [ Vulnerability Scanning ]             [ Docker Container Build ]
+          - Dependency SAST Check                - Lightweight Hardened Image
+          - Secret Scanning                               |
+                                                          v
+                                               [ AWS EC2 / Docker Host ]
+                                               - Least Privilege IAM Role
+                                               - Encrypted AWS S3 Buckets
+                                               - Hardened Security Groups</pre></article><div class="actions"><a class="btn" href="https://github.com/AtharvaShastrakar">GitHub profile ↗</a><a href="project-passvault.html">Next · Pass-Vault (pv) →</a></div></main>
+<footer><span class="location"><i></i>Maharashtra, IN <time></time></span><a href="https://github.com/AtharvaShastrakar">GitHub ↗</a><a href="https://www.linkedin.com/in/atharva-shastrakar/">LinkedIn ↗</a><a href="lab.html">Security lab</a><button id="launch"><b>&gt;_</b> Terminal <kbd>/</kbd></button></footer>
+<dialog aria-label="Portfolio terminal"><div class="row">atharva@portfolio<button id="close" aria-label="Close terminal">×</button></div><div id="history" aria-live="polite">Type help to see commands.</div><form id="shell"><label for="cmd">~ $</label><input id="cmd" autocomplete="off" autocapitalize="none" spellcheck="false"></form></dialog></body></html>

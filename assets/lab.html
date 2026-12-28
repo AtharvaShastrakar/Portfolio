@@ -1,0 +1,70 @@
+      <div class="win lab reveal">
+        <div class="win-bar tabs" role="tablist" aria-label="Lab tools">
+          <button type="button" role="tab" class="tab" data-pane="cipher" aria-selected="true">Cipher suite</button>
+          <button type="button" role="tab" class="tab" data-pane="password" aria-selected="false">Password analyzer</button>
+          <button type="button" role="tab" class="tab" data-pane="nist" aria-selected="false">NIST CSF map</button>
+        </div>
+
+        <div class="pane" id="pane-cipher">
+          <form class="cx" onsubmit="return false">
+            <label>Algorithm
+              <select id="cx-algo">
+                <option value="aes">AES-256-GCM (authenticated encryption)</option>
+                <option value="hmac">HMAC-SHA256 (message authentication)</option>
+                <option value="sha">SHA-256 (hash digest)</option>
+                <option value="caesar">Caesar substitution cipher</option>
+                <option value="rail">Rail Fence transposition cipher</option>
+                <option value="b64">Base64 encoding</option>
+              </select>
+            </label>
+            <label id="cx-mode-wrap">Operation
+              <select id="cx-mode"><option value="enc">Encrypt / encode</option><option value="dec">Decrypt / decode</option></select>
+            </label>
+            <label id="cx-key-wrap">Secret key or passphrase
+              <input type="text" id="cx-key" value="correct horse battery staple" autocomplete="off" spellcheck="false">
+            </label>
+            <label id="cx-n-wrap" hidden><span class="row"><span id="cx-n-label">Shift</span><output id="cx-n-out">3</output></span>
+              <input type="range" id="cx-n" min="1" max="25" step="1" value="3">
+            </label>
+            <label>Input
+              <textarea id="cx-in" rows="4" spellcheck="false">Security is architecture, not an afterthought.</textarea>
+            </label>
+            <div class="actions">
+              <button type="button" class="btn btn-fill" id="cx-run">Run cipher</button>
+              <button type="button" class="btn" id="cx-swap">Use output as input</button>
+            </div>
+          </form>
+          <div class="cx-res">
+            <div class="row"><h3>Output</h3><button type="button" class="btn btn-sm" id="cx-copy" data-label="Copy output">Copy output</button></div>
+            <pre class="cx-out" id="cx-out" aria-live="polite">Press "Run cipher" to see the result.</pre>
+            <dl class="readouts">
+              <div><dt>Algorithm</dt><dd id="ro-algo">–</dd></div>
+              <div><dt>Key</dt><dd id="ro-key">–</dd></div>
+              <div><dt>Time</dt><dd id="ro-time">–</dd></div>
+              <div><dt>Status</dt><dd id="ro-status">Idle</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-password" hidden>
+          <div class="pw-l">
+            <label>Use a fictional example. Never enter a real password.
+              <input type="text" id="pw" autocomplete="off" spellcheck="false" placeholder="Example text">
+            </label>
+            <p class="pw-score"><strong id="pw-bits">0 bits</strong><span id="pw-level" class="pill lvl-mid">Enter a password</span></p>
+            <dl class="readouts three">
+              <div><dt>Estimated brute-force time at 100 billion guesses/s</dt><dd id="pw-time">–</dd></div>
+              <div><dt>Character pool</dt><dd id="pw-pool">0 symbols</dd></div>
+              <div><dt>Length</dt><dd id="pw-len">0 characters</dd></div>
+            </dl>
+          </div>
+          <div class="pw-r">
+            <h3>Example password checks</h3>
+            <ul class="pw-checks" id="pw-checks"></ul>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-nist" hidden>
+          <div class="nist" id="nist-list"></div>
+        </div>
+      </div>

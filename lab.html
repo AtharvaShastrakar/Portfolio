@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security lab | Atharva Shastrakar</title>
+<meta name="description" content="Security lab · Atharva Shastrakar, cybersecurity analyst and full stack developer in Maharashtra, India."><meta name="theme-color" content="#080b0e"><link rel="stylesheet" href="assets/studio.css"><script defer src="assets/studio.js"></script><script defer src="assets/lab.js"></script></head>
+<body class=""><header><a class="brand" href="index.html" aria-label="Atharva Shastrakar home"><svg width="59" height="38" viewBox="0 0 60 38" fill="currentColor"><path d="M0 34 17 4h7l6 23h13l2-5H34l-4-5 6-13h23l-4 7H41l-2 5h11l4 5-6 13H24l-5-20L8 34Z"/></svg></a>
+<nav id="nav"><a  href="index.html">Home</a><a  href="about.html">About</a><a  href="experience.html">Experience</a><a  href="projects.html">Projects</a><a  href="skills.html">Skills</a><a  href="certifications.html">Certifications</a></nav>
+<a class="contact" href="contact.html">Contact <span>↗</span></a><button id="menu" aria-controls="nav" aria-expanded="false">Menu</button></header>
+<main><div class="intro"><small>Atharva Shastrakar</small><h1>Security lab<em>.</em></h1></div>      <div class="win lab reveal">
+        <div class="win-bar tabs" role="tablist" aria-label="Lab tools">
+          <button type="button" role="tab" class="tab" data-pane="cipher" aria-selected="true">Cipher suite</button>
+          <button type="button" role="tab" class="tab" data-pane="password" aria-selected="false">Password analyzer</button>
+          <button type="button" role="tab" class="tab" data-pane="nist" aria-selected="false">NIST CSF map</button>
+        </div>
+
+        <div class="pane" id="pane-cipher">
+          <form class="cx" onsubmit="return false">
+            <label>Algorithm
+              <select id="cx-algo">
+                <option value="aes">AES-256-GCM (authenticated encryption)</option>
+                <option value="hmac">HMAC-SHA256 (message authentication)</option>
+                <option value="sha">SHA-256 (hash digest)</option>
+                <option value="caesar">Caesar substitution cipher</option>
+                <option value="rail">Rail Fence transposition cipher</option>
+                <option value="b64">Base64 encoding</option>
+              </select>
+            </label>
+            <label id="cx-mode-wrap">Operation
+              <select id="cx-mode"><option value="enc">Encrypt / encode</option><option value="dec">Decrypt / decode</option></select>
+            </label>
+            <label id="cx-key-wrap">Secret key or passphrase
+              <input type="text" id="cx-key" value="correct horse battery staple" autocomplete="off" spellcheck="false">
+            </label>
+            <label id="cx-n-wrap" hidden><span class="row"><span id="cx-n-label">Shift</span><output id="cx-n-out">3</output></span>
+              <input type="range" id="cx-n" min="1" max="25" step="1" value="3">
+            </label>
+            <label>Input
+              <textarea id="cx-in" rows="4" spellcheck="false">Security is architecture, not an afterthought.</textarea>
+            </label>
+            <div class="actions">
+              <button type="button" class="btn btn-fill" id="cx-run">Run cipher</button>
+              <button type="button" class="btn" id="cx-swap">Use output as input</button>
+            </div>
+          </form>
+          <div class="cx-res">
+            <div class="row"><h3>Output</h3><button type="button" class="btn btn-sm" id="cx-copy" data-label="Copy output">Copy output</button></div>
+            <pre class="cx-out" id="cx-out" aria-live="polite">Press "Run cipher" to see the result.</pre>
+            <dl class="readouts">
+              <div><dt>Algorithm</dt><dd id="ro-algo">–</dd></div>
+              <div><dt>Key</dt><dd id="ro-key">–</dd></div>
+              <div><dt>Time</dt><dd id="ro-time">–</dd></div>
+              <div><dt>Status</dt><dd id="ro-status">Idle</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-password" hidden>
+          <div class="pw-l">
+            <label>Use a fictional example. Never enter a real password.
+              <input type="text" id="pw" autocomplete="off" spellcheck="false" placeholder="Example text">
+            </label>
+            <p class="pw-score"><strong id="pw-bits">0 bits</strong><span id="pw-level" class="pill lvl-mid">Enter a password</span></p>
+            <dl class="readouts three">
+              <div><dt>Estimated brute-force time at 100 billion guesses/s</dt><dd id="pw-time">–</dd></div>
+              <div><dt>Character pool</dt><dd id="pw-pool">0 symbols</dd></div>
+              <div><dt>Length</dt><dd id="pw-len">0 characters</dd></div>
+            </dl>
+          </div>
+          <div class="pw-r">
+            <h3>Example password checks</h3>
+            <ul class="pw-checks" id="pw-checks"></ul>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-nist" hidden>
+          <article><h3>Identify</h3><ul><li>Network topology discovery and port profiling</li><li>Vulnerability assessment using Nmap and Burp</li><li>Risk mitigation and threat modeling</li></ul></article><article><h3>Protect</h3><ul><li>Zero-trust access control and role-based auth</li><li>AES-256-GCM and TLS 1.3 encryption</li><li>AWS IAM least-privilege policies</li></ul></article><article><h3>Detect</h3><ul><li>Wireshark packet capture and analysis</li><li>Cryptographic audit log verification</li><li>Unauthorized access attempt monitoring</li></ul></article><article><h3>Respond</h3><ul><li>Containment of compromised endpoints</li><li>Root-cause forensic triage</li><li>Incident documentation and escalation</li></ul></article><article><h3>Recover</h3><ul><li>AWS S3 versioned backups and recovery</li><li>Docker automated service restoration</li><li>Post-incident hardening reviews</li></ul></article>
+        </div>
+      </div>
+</main>
+<footer><span class="location"><i></i>Maharashtra, IN <time></time></span><a href="https://github.com/AtharvaShastrakar">GitHub ↗</a><a href="https://www.linkedin.com/in/atharva-shastrakar/">LinkedIn ↗</a><a href="lab.html">Security lab</a><button id="launch"><b>&gt;_</b> Terminal <kbd>/</kbd></button></footer>
+<dialog aria-label="Portfolio terminal"><div class="row">atharva@portfolio<button id="close" aria-label="Close terminal">×</button></div><div id="history" aria-live="polite">Type help to see commands.</div><form id="shell"><label for="cmd">~ $</label><input id="cmd" autocomplete="off" autocapitalize="none" spellcheck="false"></form></dialog></body></html>

@@ -14,6 +14,8 @@ const portfolioData = {
     github: "https://github.com/AtharvaShastrakar",
     githubDisplay: "github.com/AtharvaShastrakar",
     resume: "assets/documents/Atharva_Dnyaneshwar_Shastrakar_Resume.pdf",
+    /* Web3Forms access key for the contact form. It is public by design: it only lets visitors send messages to the inbox it was created for. */
+    formKey: "5dfddd57-7b5f-461e-b4ec-8ccf3014f922",
     summary: "Cyber Security and Digital Forensics graduate of VIT Bhopal University with hands-on experience in full-stack web engineering, secure application architecture and AWS cloud. I defend systems and build scalable, zero-trust software, treating security as part of the architecture from the first commit."
   },
 

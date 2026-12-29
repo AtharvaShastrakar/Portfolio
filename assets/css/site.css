@@ -302,6 +302,10 @@ input[type="range"] { width: 100%; margin-top: .6rem; accent-color: var(--g); }
 .line a, .line b { font: 500 1.02rem var(--body); text-decoration: none; overflow-wrap: anywhere; }
 .line a:hover { color: var(--g); }
 .form-note { min-height: 1.4em; font-size: .88rem; color: var(--g); }
+.form-note.is-err { color: var(--r); }
+.form-note a { color: inherit; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn:disabled { opacity: .6; cursor: wait; }
 .foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: clamp(4rem, 8vw, 6rem); padding: 1.4rem 0; border-top: 1px solid var(--line); font: 400 .8rem var(--mono); color: var(--mute); }
 
 /* ---------- Responsive ---------- */

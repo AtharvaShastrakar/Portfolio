@@ -174,12 +174,40 @@
     });
     $('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
+      var form = $('contact-form'), btn = $('contact-send'), note = $('form-note');
       var name = $('contact-name').value.trim(), email = $('contact-email').value.trim();
       var topic = $('contact-topic').value, msg = $('contact-message').value.trim();
-      var subject = encodeURIComponent('[Portfolio] ' + topic + ', from ' + name);
-      var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + msg);
-      window.location.href = 'mailto:' + P.email + '?subject=' + subject + '&body=' + body;
-      $('form-note').textContent = 'Thanks, ' + name + '. Your email app is opening with the draft.';
+      if (!name || !email || !msg) { note.className = 'form-note is-err'; note.textContent = 'Fill in your name, email and message, then send again.'; return; }
+      var mailto = 'mailto:' + P.email + '?subject=' + encodeURIComponent('[Portfolio] ' + topic + ', from ' + name) +
+        '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + msg);
+      function fail(reason) {
+        note.className = 'form-note is-err';
+        note.innerHTML = esc(reason) + ' You can <a href="' + esc(mailto) + '">email me directly</a> instead.';
+      }
+      if (!P.formKey || !window.fetch) { window.location.href = mailto; return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      note.className = 'form-note'; note.textContent = '';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: P.formKey,
+          subject: '[Portfolio] ' + topic + ', from ' + name,
+          from_name: 'Portfolio contact form',
+          name: name, email: email, replyto: email, topic: topic, message: msg,
+          botcheck: $('contact-botcheck').checked
+        })
+      }).then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+        .then(function (res) {
+          if (res && res.success) {
+            form.reset();
+            note.className = 'form-note';
+            note.textContent = 'Message sent. Thanks, ' + name + '. I will reply to ' + email + ' soon.';
+          } else {
+            fail((res && res.message ? res.message + '.' : 'The message could not be sent.'));
+          }
+        }, function () { fail('The message could not be sent. Check your connection and try again.'); })
+        .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
     });
     if ('IntersectionObserver' in window) {
       var links = {};
